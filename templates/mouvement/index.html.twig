@@ -1,43 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mouvements{% endblock %}
+{% block title %}Mouvements · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Mouvements</h1>
+    <div class="page-heading">
+        <div><p class="eyebrow">Suivi du matériel</p><h1>Mouvements</h1><p class="text-muted mb-0">Historique des sorties et retours d’outils.</p></div>
+        <a href="{{ path('app_mouvement_new') }}" class="btn btn-primary">Scanner un mouvement</a>
+    </div>
 
-    <table class="table">
+    <div class="content-card table-responsive">
+    <table class="table mb-0">
         <thead>
             <tr>
-                <th>Id</th>
-                <th>CommentaireSortie</th>
-                <th>CommentaireRetour</th>
-                <th>StatutMouvement</th>
-                <th>DateEmprunt</th>
-                <th>DateRetourEffective</th>
-                <th>actions</th>
+                <th>Outil</th>
+                <th>Code-barres</th>
+                <th>Opération</th>
+                <th>Enregistré par</th>
+                <th>Date</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
         {% for mouvement in mouvements %}
             <tr>
-                <td>{{ mouvement.id }}</td>
-                <td>{{ mouvement.commentaireSortie }}</td>
-                <td>{{ mouvement.commentaireRetour }}</td>
+                <td>{{ mouvement.outil ? (mouvement.outil.marque ~ ' ' ~ (mouvement.outil.modele ?? ''))|trim : 'Outil supprimé' }}</td>
+                <td>{{ mouvement.outil ? mouvement.outil.codeBarre : '—' }}</td>
                 <td>{{ mouvement.statutMouvement }}</td>
-                <td>{{ mouvement.dateEmprunt ? mouvement.dateEmprunt|date('Y-m-d H:i:s') : '' }}</td>
-                <td>{{ mouvement.dateRetourEffective ? mouvement.dateRetourEffective|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ mouvement.utilisateur ? (mouvement.utilisateur.prenom ~ ' ' ~ mouvement.utilisateur.nom)|trim : '—' }}</td>
+                <td>{{ mouvement.dateEmprunt ? mouvement.dateEmprunt|date('d/m/Y H:i') : '' }}</td>
                 <td>
-                    <a href="{{ path('app_mouvement_show', {'id': mouvement.id}) }}">show</a>
-                    <a href="{{ path('app_mouvement_edit', {'id': mouvement.id}) }}">edit</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_mouvement_show', {'id': mouvement.id}) }}">Détails</a>
+                    {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+                        <a class="btn btn-sm btn-outline-primary" href="{{ path('app_mouvement_edit', {'id': mouvement.id}) }}">Modifier</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="7">Aucun resultat trouvés</td>
+                <td colspan="6" class="text-center text-muted py-4">Aucun mouvement enregistré.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_mouvement_new') }}" class="btn btn-primary">Nouveau Mouvement</a>
+    </div>
 {% endblock %}

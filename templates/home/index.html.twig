@@ -3,60 +3,59 @@
 {% block title %}Tableau de bord - Brico-Stock{% endblock %}
 
 {% block body %}
-<div class="container mt-4">
-    <div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
-        <div class="container-fluid py-3">
-            <h1 class="display-5 fw-bold text-success">Brico-Stock</h1>
-            <smalclass="display-5 fw-italic text-secondary">Agir ensemble</smal>
-            <p class="col-md-8 fs-4 text-muted"> Gestion de matériel et de suivi de chantiers.</p>
-        </div>
+<section class="dashboard-hero mb-4">
+    <p class="eyebrow">Espace atelier</p>
+    <h1 class="display-5 fw-bold mb-2">Bonjour, {{ app.user.prenom ?: app.user.nom }}.</h1>
+    <p class="mb-0 text-muted">Retrouvez en un coup d’œil le matériel et l’activité de vos chantiers.</p>
+</section>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <article class="stat-card">
+            <div class="stat-icon">O</div>
+            <p class="text-muted mb-0 mt-3">Outils référencés</p>
+            <p class="stat-value">{{ total_outils }}</p>
+            <a href="{{ path('app_outil_index') }}" class="btn btn-sm btn-outline-primary">Consulter le matériel</a>
+        </article>
     </div>
-
-    <!-- Statistiques en Cartes -->
-    <div class="row text-center mb-4">
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm border-0 bg-primary text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Outils</h5>
-                    <p class="display-6 fw-bold">{{ total_outils }}</p>
-                    <a href="{{ path('app_outil_index') }}" class="btn btn-light btn-sm">Gérer les outils</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm border-0 bg-success text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Chantiers</h5>
-                    <p class="display-6 fw-bold">{{ total_chantiers }}</p>
-                    <a href="{{ path('app_chantier_index') }}" class="btn btn-light btn-sm">Gérer les chantiers</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 mb-3">
-            <div class="card shadow-sm border-0 bg-dark text-white">
-                <div class="card-body">
-                    <h5 class="card-title">Utilisateurs</h5>
-                    <p class="display-6 fw-bold">{{ total_utilisateurs }}</p>
-                    <a href="{{ path('app_utilisateur_index') }}" class="btn btn-light btn-sm">Gérer l'équipe</a>
-                </div>
-            </div>
-        </div>
+    <div class="col-md-4">
+        <article class="stat-card">
+            <div class="stat-icon">C</div>
+            <p class="text-muted mb-0 mt-3">Chantiers suivis</p>
+            <p class="stat-value">{{ total_chantiers }}</p>
+            <a href="{{ path('app_chantier_index') }}" class="btn btn-sm btn-outline-primary">Consulter les chantiers</a>
+        </article>
     </div>
-
-    <!-- Actions Rapides -->
-    <div class="row" >
-        <div class="col-md-8  mx-auto">
-            <div class="card shadow-sm  mx-auto">
-                <div class="card-header  text-center bg-white fw-bold">Actions rapides</div>
-                <div class="card-body text-center">
-                    <a href="{{ path('app_outil_new') }}" class="btn btn-outline-primary me-2">+ Ajouter un outil</a>
-                    <a href="{{ path('app_chantier_new') }}" class="btn btn-outline-success me-2">+ Créer un chantier</a>
-                    <a href="{{ path('app_mouvement_index') }}" class="btn btn-outline-secondary">Voir les mouvements</a>
-                </div>
-            </div>
-        </div>
+    <div class="col-md-4">
+        <article class="stat-card">
+            <div class="stat-icon">M</div>
+            <p class="text-muted mb-0 mt-3">Suivi des mouvements</p>
+            <p class="stat-value">{{ total_mouvements }}</p>
+            <a href="{{ path('app_mouvement_index') }}" class="btn btn-sm btn-outline-primary">Voir les mouvements</a>
+        </article>
     </div>
 </div>
+
+<section class="content-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <p class="eyebrow mb-1">Votre espace</p>
+            <h2 class="h5 mb-1">Votre espace de travail</h2>
+            <p class="text-muted mb-0">
+                {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+                    Vous pouvez gérer le matériel et les chantiers, et enregistrer les mouvements de l’atelier.
+                {% else %}
+                    Vous pouvez scanner les outils pour enregistrer leurs sorties et retours.
+                {% endif %}
+            </p>
+        </div>
+        <a href="{{ path('app_mouvement_new') }}" class="btn btn-outline-primary">Scanner un mouvement</a>
+        {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ path('app_outil_new') }}" class="btn btn-primary">Ajouter un outil</a>
+                <a href="{{ path('app_chantier_new') }}" class="btn btn-outline-primary">Créer un chantier</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
 {% endblock %}

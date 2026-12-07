@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion · Brico-Stock{% endblock %}
+
+{% block body %}
+<div class="login-shell">
+    <section class="login-card">
+        <p class="eyebrow">Espace sécurisé</p>
+        <h1 class="h2 fw-bold mb-2">Ravi de vous revoir</h1>
+        <p class="text-muted mb-4">Connectez-vous à votre espace Brico-Stock.</p>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                Identifiants incorrects. Vérifiez votre adresse e-mail et votre mot de passe.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Adresse e-mail</label>
+                <input type="email" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="email" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Mot de passe</label>
+                <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
+            </div>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button class="btn btn-primary w-100 py-2" type="submit">Se connecter</button>
+        </form>
+
+        {% if installation_available %}
+            <p class="text-muted small mt-4 mb-0 text-center">
+                Première utilisation ?
+                <a href="{{ path('app_install') }}">Créer le compte administrateur</a>
+            </p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

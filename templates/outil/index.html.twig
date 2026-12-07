@@ -1,17 +1,24 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Outil index{% endblock %}
+{% block title %}Outils · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Outil</h1>
+    <div class="page-heading">
+        <div><p class="eyebrow">Inventaire</p><h1>Outils</h1><p class="text-muted mb-0">Matériel disponible pour les équipes et les chantiers.</p></div>
+        {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+            <a href="{{ path('app_outil_new') }}" class="btn btn-primary">Ajouter un outil</a>
+        {% endif %}
+    </div>
 
-    <table class="table">
+    <div class="content-card table-responsive">
+    <table class="table mb-0">
         <thead>
             <tr>
                 <th>Id</th>
                 <th>Marque</th>
                 <th>Modele</th>
                 <th>CodeBarre</th>
+                <th>Statut</th>
                 <th>Photo</th>
                 <th>actions</th>
             </tr>
@@ -23,19 +30,22 @@
                 <td>{{ outil.marque }}</td>
                 <td>{{ outil.modele }}</td>
                 <td>{{ outil.codeBarre }}</td>
+                <td>{{ outil.statut }}</td>
                 <td>{{ outil.photo }}</td>
                 <td>
-                    <a href="{{ path('app_outil_show', {'id': outil.id}) }}">show</a>
-                    <a href="{{ path('app_outil_edit', {'id': outil.id}) }}">edit</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_outil_show', {'id': outil.id}) }}">Détails</a>
+                    {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+                        <a class="btn btn-sm btn-outline-primary" href="{{ path('app_outil_edit', {'id': outil.id}) }}">Modifier</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="6">no records found</td>
+                <td colspan="7" class="text-center text-muted py-4">Aucun outil enregistré.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-<a href="{{ path('app_outil_new') }}" class="btn btn-primary mb-3">Créer un nouvel outil</a>
+    </div>
     
 {% endblock %}

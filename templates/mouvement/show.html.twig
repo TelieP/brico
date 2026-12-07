@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mouvement{% endblock %}
+{% block title %}Mouvement · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Mouvement</h1>
-
+    <div class="page-heading"><div><p class="eyebrow">Suivi du matériel</p><h1>Détail du mouvement</h1></div></div>
+    <div class="content-card">
     <table class="table">
         <tbody>
             <tr>
@@ -12,31 +12,34 @@
                 <td>{{ mouvement.id }}</td>
             </tr>
             <tr>
-                <th>CommentaireSortie</th>
-                <td>{{ mouvement.commentaireSortie }}</td>
+                <th>Outil</th>
+                <td>{{ mouvement.outil ? (mouvement.outil.marque ~ ' ' ~ (mouvement.outil.modele ?? ''))|trim : 'Outil supprimé' }}</td>
             </tr>
             <tr>
-                <th>CommentaireRetour</th>
-                <td>{{ mouvement.commentaireRetour }}</td>
+                <th>Code-barres</th>
+                <td>{{ mouvement.outil ? mouvement.outil.codeBarre : '—' }}</td>
             </tr>
             <tr>
-                <th>StatutMouvement</th>
+                <th>Opération</th>
                 <td>{{ mouvement.statutMouvement }}</td>
             </tr>
             <tr>
-                <th>DateEmprunt</th>
-                <td>{{ mouvement.dateEmprunt ? mouvement.dateEmprunt|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Enregistré par</th>
+                <td>{{ mouvement.utilisateur ? (mouvement.utilisateur.prenom ~ ' ' ~ mouvement.utilisateur.nom)|trim : '—' }}</td>
             </tr>
             <tr>
-                <th>DateRetourEffective</th>
-                <td>{{ mouvement.dateRetourEffective ? mouvement.dateRetourEffective|date('Y-m-d H:i:s') : '' }}</td>
+                <th>Date</th>
+                <td>{{ mouvement.dateEmprunt ? mouvement.dateEmprunt|date('d/m/Y H:i') : '' }}</td>
             </tr>
         </tbody>
     </table>
 
-    <a href="{{ path('app_mouvement_index') }}">back to list</a>
-
-    <a href="{{ path('app_mouvement_edit', {'id': mouvement.id}) }}">edit</a>
-
-    {{ include('mouvement/_delete_form.html.twig') }}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="{{ path('app_mouvement_index') }}" class="btn btn-outline-secondary">Retour aux mouvements</a>
+        {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+            <a href="{{ path('app_mouvement_edit', {'id': mouvement.id}) }}" class="btn btn-primary">Modifier</a>
+            {{ include('mouvement/_delete_form.html.twig') }}
+        {% endif %}
+    </div>
+    </div>
 {% endblock %}

@@ -9,6 +9,9 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: MouvementRepository::class)]
 class Mouvement
 {
+    public const TYPE_SORTIE = 'Sortie';
+    public const TYPE_ENTREE = 'Entrée';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]

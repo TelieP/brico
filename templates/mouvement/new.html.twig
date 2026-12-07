@@ -1,13 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Mouvement{% endblock %}
+{% block title %}Nouveau mouvement · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Créer nouveau Mouvement</h1>
+    <div class="page-heading"><div><p class="eyebrow">Suivi du matériel</p><h1>Nouveau mouvement</h1></div></div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success" role="status">{{ message }}</div>
+    {% endfor %}
+
+    <p class="text-muted">Choisissez une sortie ou un retour, puis scannez l’étiquette Code 128. La douchette peut être utilisée comme un clavier et envoyer Entrée après le scan.</p>
 
     {{ include('mouvement/_form.html.twig') }}
 
-    <div class="card-body">
-    <a href="{{ path('app_mouvement_index') }}" class="btn btn-secondary">Retour</a>
-    </div>
+    <a href="{{ path('app_mouvement_index') }}" class="btn btn-outline-secondary mt-3">Retour aux mouvements</a>
 {% endblock %}

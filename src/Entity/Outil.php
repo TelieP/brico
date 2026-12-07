@@ -8,8 +8,12 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: OutilRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_OUTIL_CODE_BARRE', fields: ['codeBarre'])]
 class Outil
 {
+    public const STATUT_EN_STOCK = 'En stock';
+    public const STATUT_EMPRUNTE = 'Emprunté';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -23,6 +27,9 @@ class Outil
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $codeBarre = null;
+
+    #[ORM\Column(length: 20, options: ['default' => self::STATUT_EN_STOCK])]
+    private string $statut = self::STATUT_EN_STOCK;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $photo = null;
@@ -78,6 +85,18 @@ class Outil
     public function setCodeBarre(?string $codeBarre): static
     {
         $this->codeBarre = $codeBarre;
+
+        return $this;
+    }
+
+    public function getStatut(): string
+    {
+        return $this->statut;
+    }
+
+    public function setStatut(string $statut): static
+    {
+        $this->statut = $statut;
 
         return $this;
     }

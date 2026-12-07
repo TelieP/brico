@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Mouvement;
+use App\Entity\Outil;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -16,28 +17,15 @@ class MouvementRepository extends ServiceEntityRepository
         parent::__construct($registry, Mouvement::class);
     }
 
-//    /**
-//     * @return Mouvement[] Returns an array of Mouvement objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('m')
-//            ->andWhere('m.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('m.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-//    public function findOneBySomeField($value): ?Mouvement
-//    {
-//        return $this->createQueryBuilder('m')
-//            ->andWhere('m.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function findLatestForTool(Outil $outil): ?Mouvement
+    {
+        return $this->createQueryBuilder('m')
+            ->andWhere('m.outil = :outil')
+            ->setParameter('outil', $outil)
+            ->orderBy('m.dateEmprunt', 'DESC')
+            ->addOrderBy('m.id', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

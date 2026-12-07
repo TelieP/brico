@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Première installation · Brico-Stock{% endblock %}
+
+{% block body %}
+<div class="login-shell">
+    <section class="login-card">
+        <p class="eyebrow">Première installation</p>
+        <h1 class="h2 fw-bold mb-2">Créer l’administrateur</h1>
+        <p class="text-muted mb-4">Ce formulaire n’est disponible que tant qu’aucun compte n’existe.</p>
+
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button class="btn btn-primary w-100 mt-3" type="submit">Créer le compte administrateur</button>
+        {{ form_end(form) }}
+    </section>
+</div>
+{% endblock %}

@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Utilisateur{% endblock %}
+{% block title %}Ajouter un compte · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Crée un nouveau Utilisateur</h1>
+    <div class="page-heading"><div><p class="eyebrow">Administration</p><h1>Ajouter un compte</h1></div></div>
 
     {{ include('utilisateur/_form.html.twig') }}
 
-    <a href="{{ path('app_utilisateur_index') }}">Retour</a>
+    <a href="{{ path('app_utilisateur_index') }}" class="btn btn-outline-secondary mt-3">Retour à l’équipe</a>
 {% endblock %}

@@ -1,13 +1,13 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Edit Chantier{% endblock %}
+{% block title %}Modifier un chantier · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Edit Chantier</h1>
+    <div class="page-heading"><div><p class="eyebrow">Activité</p><h1>Modifier le chantier</h1></div></div>
 
     {{ include('chantier/_form.html.twig', {'button_label': 'Update'}) }}
 
-    <a href="{{ path('app_chantier_index') }}">back to list</a>
+    <a href="{{ path('app_chantier_index') }}" class="btn btn-outline-secondary mt-3">Retour aux chantiers</a>
 
     {{ include('chantier/_delete_form.html.twig') }}
 {% endblock %}

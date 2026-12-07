@@ -1,10 +1,29 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Outil{% endblock %}
+{% block title %}Outil · Brico-Stock{% endblock %}
+
+{% block stylesheets %}
+    <style>
+        @media print {
+            body * { visibility: hidden !important; }
+            .barcode-print, .barcode-print * { visibility: visible !important; }
+            .barcode-print {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 80mm;
+                padding: 5mm;
+                color: #000;
+                border: 1px solid #000;
+            }
+            .barcode-print svg { width: 100%; height: auto; }
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-    <h1>Outil</h1>
-
+    <div class="page-heading"><div><p class="eyebrow">Inventaire</p><h1>Détail de l’outil</h1></div></div>
+    <div class="content-card">
     <table class="table">
         <tbody>
             <tr>
@@ -24,32 +43,31 @@
                 <td>{{ outil.codeBarre }}</td>
             </tr>
             <tr>
+                <th>Statut</th>
+                <td>{{ outil.statut }}</td>
+            </tr>
+            <tr>
                 <th>Photo</th>
                 <td>{{ outil.photo }}</td>
             </tr>
         </tbody>
     </table>
 
-<div class="container">
-    <div class="row justify-content-between">
-        <div class="col-sm-4">
-            
+    {% if barcodeSvg %}
+        <section class="barcode-print mt-4" aria-label="Étiquette Code 128">
+            <h2 class="h6">Étiquette Code 128</h2>
+            <div>{{ barcodeSvg|raw }}</div>
+            <p class="mb-0 text-center fw-semibold">{{ outil.codeBarre }}</p>
+        </section>
+        <button type="button" class="btn btn-outline-primary mt-3" onclick="window.print()">Imprimer l’étiquette</button>
+    {% endif %}
 
-                <a href="{{ path('app_outil_index') }}"  class="btn btn-secondary mb-3" >Retour</a>
-
-        </div>
-
-         <div class="col-sm-4">
-
-                <a href="{{ path('app_outil_edit', {'id': outil.id}) }}"  class="btn btn-info mb-3" >Editer</a>
-        </div>
-
-        <div class="col-sm-4">
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="{{ path('app_outil_index') }}" class="btn btn-outline-secondary">Retour à l’inventaire</a>
+        {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+            <a href="{{ path('app_outil_edit', {'id': outil.id}) }}" class="btn btn-primary">Modifier</a>
                 {{ include('outil/_delete_form.html.twig') }}
-        </div>
-
-    </div>  
-
-</div>
-
+        {% endif %}
+    </div>
+    </div>
 {% endblock %}

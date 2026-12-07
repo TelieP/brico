@@ -1,3 +1,208 @@
+:root {
+    --ink: #172b3a;
+    --muted: #647786;
+    --surface: #ffffff;
+    --canvas: #f2f6f7;
+    --brand: #167d70;
+    --brand-dark: #10584f;
+    --line: #e1e9e9;
+}
+
 body {
-    background-color: skyblue;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--canvas);
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.app-navbar {
+    background: #142a38;
+}
+
+.app-navbar .navbar-brand {
+    letter-spacing: -.03em;
+}
+
+.app-navbar .nav-link {
+    color: #c5d3d9;
+    font-size: .94rem;
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+    color: #fff;
+}
+
+.app-main {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+    padding-block: 2rem 3rem;
+}
+
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+    margin-bottom: .35rem;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 750;
+    letter-spacing: -.045em;
+}
+
+.eyebrow {
+    margin-bottom: .45rem;
+    color: var(--brand);
+    font-size: .76rem;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.text-muted,
+.text-secondary {
+    color: var(--muted) !important;
+}
+
+.dashboard-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 4vw, 2.6rem);
+    border: 0;
+    border-radius: 1.2rem;
+    color: #fff;
+    background: linear-gradient(118deg, #123f43 0%, #167d70 60%, #49a483 100%);
+    box-shadow: 0 1rem 2.5rem #173d3820;
+}
+
+.dashboard-hero::after {
+    position: absolute;
+    top: -6rem;
+    right: -3rem;
+    width: 20rem;
+    height: 20rem;
+    border: 1px solid #ffffff30;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2.5rem #ffffff0d, 0 0 0 5rem #ffffff0a;
+    content: "";
+}
+
+.dashboard-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-hero .eyebrow,
+.dashboard-hero .text-muted {
+    color: #d3eee7 !important;
+}
+
+.stat-card,
+.content-card {
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: 0 .45rem 1.4rem #18313c08;
+}
+
+.stat-card {
+    height: 100%;
+    padding: 1.25rem;
+}
+
+.stat-card .stat-value {
+    margin: .55rem 0;
+    font-size: 2.25rem;
+    font-weight: 750;
+    letter-spacing: -.05em;
+}
+
+.stat-icon {
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    place-items: center;
+    border-radius: .85rem;
+    color: var(--brand-dark);
+    background: #e3f3ef;
+    font-weight: 800;
+}
+
+.content-card {
+    padding: 1.4rem;
+}
+
+.btn-primary,
+.btn-success {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+}
+
+.btn-outline-primary,
+.btn-outline-success {
+    --bs-btn-color: var(--brand);
+    --bs-btn-border-color: #a7cec6;
+    --bs-btn-hover-bg: var(--brand);
+    --bs-btn-hover-border-color: var(--brand);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--ink);
+    vertical-align: middle;
+}
+
+.table thead th {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.form-control,
+.form-select {
+    border-color: #d5e0e1;
+    border-radius: .65rem;
+    padding-block: .65rem;
+}
+
+.login-shell {
+    display: grid;
+    min-height: calc(100vh - 13rem);
+    place-items: center;
+}
+
+.login-card {
+    width: min(100%, 28rem);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+    background: var(--surface);
+    box-shadow: 0 1rem 3rem #18313c12;
+}
+
+.app-footer {
+    color: #c5d3d9;
+    background: #142a38;
+}
+
+@media (max-width: 575.98px) {
+    .app-main {
+        width: min(100% - 1.25rem, 1180px);
+        padding-block: 1.25rem 2rem;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }

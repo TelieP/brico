@@ -16,13 +16,11 @@ class OutilType extends AbstractType
         $builder
             ->add('marque')
             ->add('modele')
-            ->add('codeBarre')
             ->add('photo')
             ->add('categorie', EntityType::class, [
                 'class' => CategorieOutil::class,
                 'choice_label' => 'code',
             ])
-            
         ;
     }
 

@@ -1,17 +1,19 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Utilisateur {% endblock %}
+{% block title %}Équipe · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Utilisateur</h1>
-
-    <table class="table">
+    <div class="page-heading">
+        <div><p class="eyebrow">Administration</p><h1>Équipe</h1><p class="text-muted mb-0">Comptes et niveaux d’accès de l’application.</p></div>
+        <a href="{{ path('app_utilisateur_new') }}" class="btn btn-primary">Ajouter un compte</a>
+    </div>
+    <div class="content-card table-responsive">
+    <table class="table mb-0">
         <thead>
             <tr>
                 <th>Id</th>
                 <th>Email</th>
                 <th>Roles</th>
-                <th>Password</th>
                 <th>Nom</th>
                 <th>Prenom</th>
                 <th>Telephone</th>
@@ -25,25 +27,31 @@
             <tr>
                 <td>{{ utilisateur.id }}</td>
                 <td>{{ utilisateur.email }}</td>
-                <td>{{ utilisateur.roles ? utilisateur.roles|json_encode : '' }}</td>
-                <td>{{ utilisateur.password }}</td>
+                <td>
+                    {% for role in utilisateur.roles %}
+                        <span class="badge text-bg-light">
+                            {{ role == 'ROLE_ADMIN' ? 'Administrateur' : (role == 'ROLE_GESTIONNAIRE_ATELIER' ? 'Gestionnaire' : 'Utilisateur') }}
+                        </span>
+                    {% else %}
+                        <span class="badge text-bg-light">Utilisateur</span>
+                    {% endfor %}
+                </td>
                 <td>{{ utilisateur.nom }}</td>
                 <td>{{ utilisateur.prenom }}</td>
                 <td>{{ utilisateur.telephone }}</td>
                 <td>{{ utilisateur.fonction }}</td>
-                <td>{{ utilisateur.actif ? 'Yes' : 'No' }}</td>
+                <td>{{ utilisateur.actif ? 'Actif' : 'Inactif' }}</td>
                 <td>
-                    <a href="{{ path('app_utilisateur_show', {'id': utilisateur.id}) }}">show</a>
-                    <a href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">edit</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_utilisateur_show', {'id': utilisateur.id}) }}">Détails</a>
+                    <a class="btn btn-sm btn-outline-primary" href="{{ path('app_utilisateur_edit', {'id': utilisateur.id}) }}">Modifier</a>
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="10">Aucun resultat</td>
+                <td colspan="9" class="text-center text-muted py-4">Aucun utilisateur trouvé.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_utilisateur_new') }}">Créer un nouvel utilisateur</a>
+    </div>
 {% endblock %}

@@ -1,11 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Chantier index{% endblock %}
+{% block title %}Chantiers · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Chantier</h1>
+    <div class="page-heading">
+        <div><p class="eyebrow">Activité</p><h1>Chantiers</h1><p class="text-muted mb-0">Suivez les opérations et les équipes terrain.</p></div>
+        {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+            <a href="{{ path('app_chantier_new') }}" class="btn btn-primary">Créer un chantier</a>
+        {% endif %}
+    </div>
 
-    <table class="table">
+    <div class="content-card table-responsive">
+    <table class="table mb-0">
         <thead>
             <tr>
                 <th>Id</th>
@@ -23,17 +29,18 @@
                 <td>{{ chantier.chefDeChantier }}</td>
                 <td>{{ chantier.client }}</td>
                 <td>
-                    <a href="{{ path('app_chantier_show', {'id': chantier.id}) }}">show</a>
-                    <a href="{{ path('app_chantier_edit', {'id': chantier.id}) }}">edit</a>
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_chantier_show', {'id': chantier.id}) }}">Détails</a>
+                    {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+                        <a class="btn btn-sm btn-outline-primary" href="{{ path('app_chantier_edit', {'id': chantier.id}) }}">Modifier</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}
             <tr>
-                <td colspan="5">no records found</td>
+                <td colspan="5" class="text-center text-muted py-4">Aucun chantier enregistré.</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
-
-    <a href="{{ path('app_chantier_new') }}" class="btn btn-success mb-3" >Créer un nouveau </a>
+    </div>
 {% endblock %}

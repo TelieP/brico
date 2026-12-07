@@ -1,10 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Chantier{% endblock %}
+{% block title %}Chantier · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Chantier</h1>
-
+    <div class="page-heading"><div><p class="eyebrow">Activité</p><h1>Détail du chantier</h1></div></div>
+    <div class="content-card">
     <table class="table">
         <tbody>
             <tr>
@@ -26,9 +26,12 @@
         </tbody>
     </table>
 
-    <a href="{{ path('app_chantier_index') }}">back to list</a>
-
-    <a href="{{ path('app_chantier_edit', {'id': chantier.id}) }}">edit</a>
-
-    {{ include('chantier/_delete_form.html.twig') }}
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        <a href="{{ path('app_chantier_index') }}" class="btn btn-outline-secondary">Retour aux chantiers</a>
+        {% if is_granted('ROLE_GESTIONNAIRE_ATELIER') %}
+            <a href="{{ path('app_chantier_edit', {'id': chantier.id}) }}" class="btn btn-primary">Modifier</a>
+            {{ include('chantier/_delete_form.html.twig') }}
+        {% endif %}
+    </div>
+    </div>
 {% endblock %}

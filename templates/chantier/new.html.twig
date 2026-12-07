@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Chantier{% endblock %}
+{% block title %}Créer un chantier · Brico-Stock{% endblock %}
 
 {% block body %}
-    <h1>Créer Chantier</h1>
+    <div class="page-heading"><div><p class="eyebrow">Activité</p><h1>Créer un chantier</h1></div></div>
 
-    {{ include('chantier/_form.html.twig')}}
+    {{ include('chantier/_form.html.twig') }}
 
-    <a href="{{ path('app_chantier_index') }}"class="btn btn-secondary">Retour</a>
+    <a href="{{ path('app_chantier_index') }}" class="btn btn-outline-secondary mt-3">Retour aux chantiers</a>
 {% endblock %}
