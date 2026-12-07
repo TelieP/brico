@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Outil index{% endblock %}
+
+{% block body %}
+    <h1>Outil</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Marque</th>
+                <th>Modele</th>
+                <th>CodeBarre</th>
+                <th>Photo</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for outil in outils %}
+            <tr>
+                <td>{{ outil.id }}</td>
+                <td>{{ outil.marque }}</td>
+                <td>{{ outil.modele }}</td>
+                <td>{{ outil.codeBarre }}</td>
+                <td>{{ outil.photo }}</td>
+                <td>
+                    <a href="{{ path('app_outil_show', {'id': outil.id}) }}">show</a>
+                    <a href="{{ path('app_outil_edit', {'id': outil.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+<a href="{{ path('app_outil_new') }}" class="btn btn-primary mb-3">Créer un nouvel outil</a>
+    
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mouvements{% endblock %}
+
+{% block body %}
+    <h1>Mouvements</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>CommentaireSortie</th>
+                <th>CommentaireRetour</th>
+                <th>StatutMouvement</th>
+                <th>DateEmprunt</th>
+                <th>DateRetourEffective</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for mouvement in mouvements %}
+            <tr>
+                <td>{{ mouvement.id }}</td>
+                <td>{{ mouvement.commentaireSortie }}</td>
+                <td>{{ mouvement.commentaireRetour }}</td>
+                <td>{{ mouvement.statutMouvement }}</td>
+                <td>{{ mouvement.dateEmprunt ? mouvement.dateEmprunt|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ mouvement.dateRetourEffective ? mouvement.dateRetourEffective|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_mouvement_show', {'id': mouvement.id}) }}">show</a>
+                    <a href="{{ path('app_mouvement_edit', {'id': mouvement.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Aucun resultat trouvés</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_mouvement_new') }}" class="btn btn-primary">Nouveau Mouvement</a>
+{% endblock %}

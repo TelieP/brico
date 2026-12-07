@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Chantier index{% endblock %}
+
+{% block body %}
+    <h1>Chantier</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>CodeChantier</th>
+                <th>ChefDeChantier</th>
+                <th>Client</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for chantier in chantiers %}
+            <tr>
+                <td>{{ chantier.id }}</td>
+                <td>{{ chantier.codeChantier }}</td>
+                <td>{{ chantier.chefDeChantier }}</td>
+                <td>{{ chantier.client }}</td>
+                <td>
+                    <a href="{{ path('app_chantier_show', {'id': chantier.id}) }}">show</a>
+                    <a href="{{ path('app_chantier_edit', {'id': chantier.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_chantier_new') }}" class="btn btn-success mb-3" >Créer un nouveau </a>
+{% endblock %}

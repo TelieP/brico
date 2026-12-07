@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Chantier{% endblock %}
+
+{% block body %}
+    <h1>Créer Chantier</h1>
+
+    {{ include('chantier/_form.html.twig')}}
+
+    <a href="{{ path('app_chantier_index') }}"class="btn btn-secondary">Retour</a>
+{% endblock %}

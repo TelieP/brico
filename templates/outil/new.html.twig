@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Outil{% endblock %}
+
+{% block body %}
+    <h1>Ajouter un nouveau outil</h1>
+
+    {{ include('outil/_form.html.twig') }}
+<a href="{{ path('app_outil_index') }}" class="btn btn-danger mb-3">Retour</a>
+  
+{% endblock %}

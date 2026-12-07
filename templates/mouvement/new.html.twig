@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Mouvement{% endblock %}
+
+{% block body %}
+    <h1>Créer nouveau Mouvement</h1>
+
+    {{ include('mouvement/_form.html.twig') }}
+
+    <div class="card-body">
+    <a href="{{ path('app_mouvement_index') }}" class="btn btn-secondary">Retour</a>
+    </div>
+{% endblock %}
